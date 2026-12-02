@@ -1,0 +1,4 @@
+date,symbol,signal,vr20,trial_date,reference_price,turnover_pct,rise20_pct,note,trial_vr20,earlier_trial_date,earlier_trial_vr20,ma60
+2025-03-26,DEMO-CONFIRM,S1_FIRST_CONFIRM,1.3,2025-03-21,10.3,7.0,,"Research candidate; verify liquidity, news and risk",3.2,,,
+2025-03-26,DEMO-FIRST,S2_FIRST_LIMIT_UP,4.0,2025-03-19,10.45,12.0,15.23046092184368,Preferred shape; watch only,1.8,2025-03-10,3.2,10.091666666666667
+2025-03-26,DEMO-NEW,S1_NEW_TRIAL,3.5,2025-03-26,10.35,9.0,,Watch only: new trial session,3.5,,,

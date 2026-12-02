@@ -1,0 +1,44 @@
+name: Python and Docker checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run the synthetic demo
+        run: |
+          python main.py --demo --as-of 2025-03-26 --out "$RUNNER_TEMP/quant-demo"
+          grep -q 'SYNTHETIC DEMO' "$RUNNER_TEMP/quant-demo/index.html"
+          test -s "$RUNNER_TEMP/quant-demo/signals.csv"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and verify the image
+        run: |
+          docker build --pull --tag quant-demo:ci .
+          test "$(docker image inspect quant-demo:ci --format '{{.Config.User}}')" = '10001:10001'
+          container_id=$(docker create --network none quant-demo:ci --demo --as-of 2025-03-26)
+          trap 'docker rm "$container_id" >/dev/null' EXIT
+          docker start --attach "$container_id"
+          docker cp "$container_id:/app/output/index.html" "$RUNNER_TEMP/index.html"
+          grep -q 'SYNTHETIC DEMO' "$RUNNER_TEMP/index.html"
+          docker cp "$container_id:/app/output/signals.csv" "$RUNNER_TEMP/signals.csv"
