@@ -1,0 +1,18 @@
+{
+  "version": "1.2",
+  "parent_version": "1.1",
+  "status": "adopted_research_revision",
+  "created_on_beijing_date": "2026-12-09",
+  "prompt_origin": "Full v1.1 baseline revised under explicit user request after original-publication/next-day audit.",
+  "prompt_sha256": "b52ce6be1af050817b840dc9584eb97a3ff41d491c8bcbfc88aba097bf9e55f7",
+  "parameters_sha256": "5f45947bcc31d4ee513eb1c4d89d7854630aaa44e72344dfdb63e4d8a37696fa",
+  "parent_prompt_sha256": "adb3a3d87531b27d37d536cadff7f44124283d83d997a845679a090d11e72d62",
+  "effective_from": "First scheduled run after task prompt update readback succeeds",
+  "signal_set_changed": false,
+  "AB_classification_changed": true,
+  "validity_window_changed": false,
+  "core_formula_changed": false,
+  "only_new_hard_group_filter": "Current T-close other verified peer still in >=2 consecutive-board segment",
+  "validation_status": "60 retrospective descriptive signal observations, not proof of improved trading profitability",
+  "deployment_rule": "Archive Git revision, verify, then replace only S1 task prompt and read back; preserve existing schedule and all other task settings."
+}

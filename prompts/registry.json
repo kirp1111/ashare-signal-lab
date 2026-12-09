@@ -9,6 +9,15 @@
       "directory": "prompts/s1/v1.1",
       "prompt_sha256": "adb3a3d87531b27d37d536cadff7f44124283d83d997a845679a090d11e72d62",
       "parameters_sha256": "bdbfb8bd8c0f1ebd9f0ddd2a8cc47dddd4a9d811f9f5ae5a6e7f69f4ca858db1"
+    },
+    {
+      "strategy": "S1",
+      "version": "1.2",
+      "status": "adopted_research_revision",
+      "directory": "prompts/s1/v1.2",
+      "prompt_sha256": "b52ce6be1af050817b840dc9584eb97a3ff41d491c8bcbfc88aba097bf9e55f7",
+      "parameters_sha256": "5f45947bcc31d4ee513eb1c4d89d7854630aaa44e72344dfdb63e4d8a37696fa"
     }
-  ]
+  ],
+  "current_prompt_version": "1.2"
 }

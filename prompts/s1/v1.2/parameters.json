@@ -1,0 +1,75 @@
+{
+  "strategy_id": "S1",
+  "strategy_version": "1.2",
+  "timezone": "Asia/Shanghai",
+  "volume_baseline_effective_days": 20,
+  "volume_baseline_statistic": "median",
+  "volume_baseline_excludes_D": true,
+  "VR20_min": 3,
+  "high_break_effective_days": 5,
+  "strict_close_above_h5": true,
+  "require_bullish_non_limit_close": true,
+  "position_window_market_days": 20,
+  "L20_standard_max": 0.3,
+  "L20_edge_max": 0.4,
+  "ATR_effective_days": 20,
+  "ATR_method": "simple_mean_TR",
+  "chase_ATR_fraction": 0.5,
+  "price_tick": "0.01",
+  "expiry_market_days": 5,
+  "signal_scan_market_days": 5,
+  "peer_board_streak_min": 2,
+  "peer_recency_max_days": 0,
+  "higher_level_market_gate": false,
+  "entry_confirm_consecutive_minutes": 2,
+  "quote_confirmation_seconds": 60,
+  "entry_minutes": [
+    [
+      "09:31",
+      "11:30"
+    ],
+    [
+      "13:01",
+      "14:56"
+    ]
+  ],
+  "minute_invalidation_strict_below_S0": true,
+  "holding_review_session": 5,
+  "holding_exit_submission_latest_session": 13,
+  "research_budgets": {
+    "A_equity_cap": 0.01,
+    "B_equity_cap": 0.005,
+    "reference_stop_risk_equity": 0.0003,
+    "historical_daily_amount_participation_cap": 0.001,
+    "theme_equity_cap": 0.05,
+    "total_stock_equity_cap": 0.2
+  },
+  "equity": null,
+  "positions": null,
+  "orders_in_flight": null,
+  "peer_confirmation_asof": "T_close_current_consecutive_market_sessions",
+  "peer_reference_policy": "at_least_one_other_verified_normal_10pct_current_streak_ge2",
+  "historical_peer_only_action": "C1",
+  "current_peer_evidence_missing_action": "C2",
+  "announcement_active_event_ledger_required": true,
+  "risk_evidence_conflict_action": "C2",
+  "risk_nonempty_string_is_not_a_classifier": true,
+  "signal_id_fields": [
+    "code",
+    "D"
+  ],
+  "v1_1_shadow_output_required": true,
+  "next_day_audit_required": true,
+  "benchmarks": [
+    "SSE Composite",
+    "SZSE Component"
+  ],
+  "performance_horizon_days": "next_session_and_separate_5_to_13_holding_sessions",
+  "trade_win_rate_requires": [
+    "actual_fill",
+    "actual_exit",
+    "costs"
+  ],
+  "new_filter_validation_status": "research_revision_not_proven_profitable",
+  "peer_recency_reference": "latest_verified_streak_close_day"
+}

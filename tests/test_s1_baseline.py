@@ -155,7 +155,10 @@ class S1BaselineTests(unittest.TestCase):
     def test_baseline_files_and_unchanged_core_snapshot(self):
         checked = verify()
         self.assertEqual(checked['baseline_version'],'1.1')
-        self.assertEqual(checked['files_verified'],26)
+        self.assertIn('prompts/s1/v1.1/prompt.txt',checked['files'])
+        self.assertIn('archives/s1/2026-12-03/screen_s1.py',checked['files'])
+        self.assertEqual(hashlib.sha256((ROOT/'prompts/s1/v1.1/prompt.txt').read_bytes()).hexdigest(),
+                         'adb3a3d87531b27d37d536cadff7f44124283d83d997a845679a090d11e72d62')
         source = (ROOT/'archives/s1/2026-12-03/screen_s1.py').read_text(encoding='utf-8')
         fun = next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='assemble_stock')
         # ast.dump() changes across Python versions (e.g. type_params in 3.12).

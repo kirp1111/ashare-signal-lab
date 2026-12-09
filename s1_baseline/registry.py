@@ -28,4 +28,6 @@ def verify(root=ROOT):
             if digest(path) != entry['sha256']:
                 raise ValueError(f'Historical source changed: {path.name}')
             checked.append(str(path.relative_to(root)))
-    return {'baseline_version': registry['baseline_version'], 'files_verified': len(checked), 'files': checked}
+    return {'baseline_version': registry['baseline_version'],
+            'current_prompt_version': registry.get('current_prompt_version',registry['baseline_version']),
+            'files_verified': len(checked), 'files': checked}

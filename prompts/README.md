@@ -3,6 +3,7 @@
 | 策略版本 | 状态 | 完整提示词 | 固定参数 | 来源与校验 |
 |---|---|---|---|---|
 | S1 v1.1 | 本次冻结的原始完整基线 | [prompt.txt](s1/v1.1/prompt.txt) | [parameters.json](s1/v1.1/parameters.json) | [metadata.json](s1/v1.1/metadata.json) |
+| S1 v1.2 | 采用的研究修订，下次任务运行启用 | [完整prompt.txt](s1/v1.2/prompt.txt) | [parameters.json](s1/v1.2/parameters.json) | [变更原因](s1/v1.2/CHANGELOG.md) · [逐行差异](s1/v1.2/changes.diff) |
 
 完整索引为 [registry.json](registry.json)。每个版本都有独立目录、完整正文、参数、状态、来源说明和 SHA256。本次可核实的完整正文版本为 **S1_AI执行版1.1**。更早的零散策略构想没有被补写成“v1.0完整提示词”。最初发布时间尚未确定。
 
@@ -23,4 +24,4 @@
 4. 提案先标记为`draft`，正式采用后再记录启用日期。历史报告继续绑定原版本。
 5. 执行`python3 -m s1_baseline verify`并运行测试，提交Git历史。
 
-本次审计建议仅写入[提案说明](../docs/s1/AUDIT_PROPOSALS.md)，未激活任何新选股门槛，也未修改定时任务。
+v1.1归档时的[提案说明](../docs/s1/AUDIT_PROPOSALS.md)保留为历史记录。用户后续授权修改后形成v1.2，依据见[60条信号审计](../research/s1/20261209/REPORT.md)。v1.2收紧当前热点证据并修正审核/复盘流程，不声称已验证提高收益。实际任务以更新后读回的提示词为准。

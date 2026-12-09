@@ -15,3 +15,6 @@ __pycache__/
 *.sqlite*
 !/data/demo.csv
 !/demo/signals.csv
+!/research/s1/20261209/signal_outcomes.csv
+!/research/s1/20261209/unassessed_signals.csv
+!/research/s1/20261209/feature_groups.csv
