@@ -158,8 +158,10 @@ class S1BaselineTests(unittest.TestCase):
         self.assertEqual(checked['files_verified'],26)
         source = (ROOT/'archives/s1/2026-12-03/screen_s1.py').read_text(encoding='utf-8')
         fun = next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='assemble_stock')
-        fingerprint = hashlib.sha256(ast.dump(fun,include_attributes=False).encode()).hexdigest()
-        self.assertEqual(fingerprint,'6965791b155412b07a76ef8de33ae51b7ca4e229dff05d3ca7b6b4a1bd9f154f')
+        # ast.dump() changes across Python versions (e.g. type_params in 3.12).
+        # Hash the original function text, while the registry verifies file bytes.
+        fingerprint = hashlib.sha256(ast.get_source_segment(source,fun).encode()).hexdigest()
+        self.assertEqual(fingerprint,'d25a20eedb0addfd99217f66561d7237c667f9b2f6ddb24b325e80e4b2bb0d00')
 
     def test_prompt_tampering_is_detected(self):
         with TemporaryDirectory() as folder:
