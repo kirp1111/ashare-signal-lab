@@ -1,0 +1,614 @@
+{
+  "data_kind": "SYNTHETIC_ONLY_NOT_REAL_MARKET_CALENDAR",
+  "T": "2025-03-17",
+  "tau": "2025-03-17T16:00:00+08:00",
+  "execution_time": "2025-03-17T16:00:00+08:00",
+  "calendar": [
+    "2025-02-03",
+    "2025-02-04",
+    "2025-02-05",
+    "2025-02-06",
+    "2025-02-07",
+    "2025-02-10",
+    "2025-02-11",
+    "2025-02-12",
+    "2025-02-13",
+    "2025-02-14",
+    "2025-02-17",
+    "2025-02-18",
+    "2025-02-19",
+    "2025-02-20",
+    "2025-02-21",
+    "2025-02-24",
+    "2025-02-25",
+    "2025-02-26",
+    "2025-02-27",
+    "2025-02-28",
+    "2025-03-03",
+    "2025-03-04",
+    "2025-03-05",
+    "2025-03-06",
+    "2025-03-07",
+    "2025-03-10",
+    "2025-03-11",
+    "2025-03-12",
+    "2025-03-13",
+    "2025-03-14",
+    "2025-03-17",
+    "2025-03-18",
+    "2025-03-19",
+    "2025-03-20",
+    "2025-03-21",
+    "2025-03-24",
+    "2025-03-25"
+  ],
+  "stocks": [
+    {
+      "code": "SYNTHETIC-S1",
+      "name": "合成边界示例",
+      "ordinary_10pct_eligible": true,
+      "scale_verified": true,
+      "volume_scale_verified": true,
+      "bars": [
+        {
+          "date": "2025-02-03",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-04",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-05",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-06",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-07",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-10",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-11",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-12",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-13",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-14",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-17",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-18",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-19",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-20",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-21",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-24",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-25",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-26",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-27",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-02-28",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-03",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-04",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-05",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-06",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-07",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-10",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-11",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-12",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-13",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-14",
+          "status": "traded",
+          "raw": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "adjusted": {
+            "open": "10.00",
+            "high": "10.10",
+            "low": "9.90",
+            "close": "10.00"
+          },
+          "volume_shares": 100,
+          "limit_up_raw": "11.00"
+        },
+        {
+          "date": "2025-03-17",
+          "status": "traded",
+          "raw": {
+            "open": "10.05",
+            "high": "10.50",
+            "low": "10.00",
+            "close": "10.40"
+          },
+          "adjusted": {
+            "open": "10.05",
+            "high": "10.50",
+            "low": "10.00",
+            "close": "10.40"
+          },
+          "volume_shares": 300,
+          "limit_up_raw": "11.00"
+        }
+      ]
+    }
+  ]
+}

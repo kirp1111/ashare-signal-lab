@@ -1,5 +1,36 @@
 # AStock Signal Lab · A 股量价信号实验室
 
+保存策略原文、固定参数、实际运行实现和可复核的公式。当前已将 **S1_AI执行版1.1——底部三倍量突破** 建立为独立冻结基线，方便以后逐版比较。
+
+## S1原始完整基线
+
+| 内容 | 入口 |
+|---|---|
+| 完整原始提示词 | [S1 v1.1 prompt.txt](prompts/s1/v1.1/prompt.txt) |
+| 固定参数 | [parameters.json](prompts/s1/v1.1/parameters.json) |
+| 提示词版本索引、来源与SHA256 | [版本目录](prompts/README.md) · [metadata.json](prompts/s1/v1.1/metadata.json) |
+| 实际运行代码原样归档 | [2026-12-03实现快照](archives/s1/2026-12-03/README.md) |
+| 运行方式、数据要求与实现范围 | [S1基线说明](docs/s1/README.md) |
+| 审计发现和后续建议 | [尚未启用的研究提案](docs/s1/AUDIT_PROPOSALS.md) |
+
+本次可完整核实的提示词版本为v1.1。更早原始构想没有被补写为不存在的“v1.0完整稿”。历史运行日期、程序版本、策略版本与审计建议分别保存，后续每个提示词版本独立保存完整正文、参数、父版本、变更原因和启用状态。
+
+Python 3.10+，以下S1入口只用标准库。
+
+```bash
+python3 -m s1_baseline verify
+python3 -m s1_baseline core --input examples/s1/synthetic_input.json --out output/s1_core.json
+python3 -m unittest discover -s tests -v
+```
+
+公式入口输出三项状态、VR20、H5、L20与L20_pre、ATR20、原始价格线和D后五个市场交易日有效期。T之后的行情先截断，月度位置按市场日历窗口计算。演示数据均为人工合成，不代表真实股票或实际市场日历。
+
+**公式命中后的动作统一待核。**该入口没有自动完成公告、热点业务、独立数据来源和旧计划分钟有效性核查，不据此生成A/B，不连接交易账户。完整历史研究流程代码保留于实现快照中，恢复运行还需原始证据包与跨日历史目录。
+
+本次没有增加热点新鲜度、大盘门控或其他选股门槛，未修改定时任务。根目录`main.py`旧原型的13日确认与完整S1 v1.1的5日有效期有明确差异，分别保留。
+
+## 以下为旧S1/S2简化原型
+
 把低位放量突破（S1）和两次试盘后首板（S2）转成可复查的日线筛选规则。指定一个研究日，输出候选、量比和参考价，并给出下一交易日的人工复核清单。
 
 An offline, point-in-time scanner for two A-share price and volume setups. Every signal carries the dates and measurements needed to inspect it. The bundled report uses synthetic data.

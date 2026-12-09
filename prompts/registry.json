@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "baseline_version": "1.1",
+  "versions": [
+    {
+      "strategy": "S1",
+      "version": "1.1",
+      "status": "frozen_baseline",
+      "directory": "prompts/s1/v1.1",
+      "prompt_sha256": "adb3a3d87531b27d37d536cadff7f44124283d83d997a845679a090d11e72d62",
+      "parameters_sha256": "bdbfb8bd8c0f1ebd9f0ddd2a8cc47dddd4a9d811f9f5ae5a6e7f69f4ca858db1"
+    }
+  ]
+}

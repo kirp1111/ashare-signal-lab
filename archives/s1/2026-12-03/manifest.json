@@ -1,0 +1,128 @@
+{
+  "source_archive_name": "S1_20261203_evidence.zip",
+  "source_archive_sha256": "1a3887c130dc5ed06960ebb7eb1668b8855cf304ed10b122f98995d168ef0d38",
+  "snapshot_date": "2026-12-03",
+  "status": "unmodified_historical_implementation",
+  "files": [
+    {
+      "path": "acquire_s1.py",
+      "sha256": "f7fb608a4012a99a781afcfadbea83a4a688440fd3ccbfdc2a911edf84fd5f2a",
+      "source_member": "s1_20261203/acquire_s1.py"
+    },
+    {
+      "path": "announcements.py",
+      "sha256": "f0016431e37ae40191413563a34e91f379920edf553072f863d90b853a40c548",
+      "source_member": "s1_20261203/announcements.py"
+    },
+    {
+      "path": "build_notes.py",
+      "sha256": "661f05692b8fa1201b6deffd824d68a8d1514bc32157513ca856611de830fcb0",
+      "source_member": "s1_20261203/build_notes.py"
+    },
+    {
+      "path": "check_peers.py",
+      "sha256": "76feb822723c060c3b10da7527a049ac0e72939305f1c8c6f928d15318433754",
+      "source_member": "s1_20261203/check_peers.py"
+    },
+    {
+      "path": "checks.py",
+      "sha256": "81068f92cd9b67ad5ce01b26d20377fdec23cd251eb32747a0deb695a486eb32",
+      "source_member": "s1_20261203/checks.py"
+    },
+    {
+      "path": "company_business.py",
+      "sha256": "1c273ab865dec5e93652ceef005de5ed32c77e591852f3ea4c09cb58028657db",
+      "source_member": "s1_20261203/company_business.py"
+    },
+    {
+      "path": "cutoff_recheck.py",
+      "sha256": "9bf96269f24e0dc98b05db7a429816bfa9c254541ccd2440e9e5aec807c4643e",
+      "source_member": "s1_20261203/cutoff_recheck.py"
+    },
+    {
+      "path": "enrich.py",
+      "sha256": "cbbfda8d609a89d422506291637d88e539deb86854b20b14e1e3380b532c4290",
+      "source_member": "s1_20261203/enrich.py"
+    },
+    {
+      "path": "fetch_extra.py",
+      "sha256": "af051b3b380f0858bb9d30c342659b250991ee775e692fd433ad1e1c116bc7be",
+      "source_member": "s1_20261203/fetch_extra.py"
+    },
+    {
+      "path": "hydrate_close.py",
+      "sha256": "b88f4fb0d0c1323963d5d5f792c50414c0de7c49e883b483ac1faf8537e31143",
+      "source_member": "s1_20261203/hydrate_close.py"
+    },
+    {
+      "path": "issuer_business.py",
+      "sha256": "24d7265e1cec43872d1095916b90b429dfc7910cc8d85d9b0187d2afa1601ec7",
+      "source_member": "s1_20261203/issuer_business.py"
+    },
+    {
+      "path": "list_board_streaks.py",
+      "sha256": "4d6a4287e69e67dfc6af6c10e358e4192d33d62b8fccce0c604b2b6398b65b42",
+      "source_member": "s1_20261203/list_board_streaks.py"
+    },
+    {
+      "path": "market.py",
+      "sha256": "541921d35c9e38f3470f5c993a2d7cc6e3dead21f06a0818752cf9175fd09cc9",
+      "source_member": "s1_20261203/market.py"
+    },
+    {
+      "path": "market_inputs.py",
+      "sha256": "9fa601bcf8bc29d9336b727b4de3dbd89fe64c167b64175e80f333f6c384acda",
+      "source_member": "s1_20261203/market_inputs.py"
+    },
+    {
+      "path": "package.py",
+      "sha256": "f77b8a81d11065ba87d7046780a9bbf13ef7ddfe0c9092812676601598a71d59",
+      "source_member": "s1_20261203/package.py"
+    },
+    {
+      "path": "publish.py",
+      "sha256": "7a7bc77c5db4536741a9a63fd3001b7b2c5e53b1a1108142cc02d84bbb4a911a",
+      "source_member": "s1_20261203/publish.py"
+    },
+    {
+      "path": "quote_batch.py",
+      "sha256": "0463fde4333f6d4e453005ab939bc917d922ff207ff61338b1f9727f4340b30a",
+      "source_member": "s1_20261203/quote_batch.py"
+    },
+    {
+      "path": "recent.py",
+      "sha256": "984885dc18b7ac812a10a8fccfbb21842a6e2c5f21232534164f0ebf84879fb2",
+      "source_member": "s1_20261203/recent.py"
+    },
+    {
+      "path": "reference.py",
+      "sha256": "7139593a30852c9672a8658630c05400cd9adb08fdb3773480d715df9b83b11a",
+      "source_member": "s1_20261203/reference.py"
+    },
+    {
+      "path": "review_recent.py",
+      "sha256": "4ebef5b26b11f6324bd1c854b66c095a7a47c853640d89804f63e2dbb6cad145",
+      "source_member": "s1_20261203/review_recent.py"
+    },
+    {
+      "path": "screen_s1.py",
+      "sha256": "da048896e9066eae6c41a808e4124baa1ccf9a101f9c4c372117e50eb0c06715",
+      "source_member": "s1_20261203/screen_s1.py"
+    },
+    {
+      "path": "sina_dated.py",
+      "sha256": "f020a61b4f2dd803b8b28175f2b35229b72485ac2639ac808db22aad5e4163ba",
+      "source_member": "s1_20261203/sina_dated.py"
+    },
+    {
+      "path": "verify_artifacts.py",
+      "sha256": "9cfa4dd4cd015483845e3b33df69b18e2187cf2876ad573d7d8dac19a1253011",
+      "source_member": "s1_20261203/verify_artifacts.py"
+    },
+    {
+      "path": "run_parameters.json",
+      "sha256": "3cdc3ca67219daf4bcf76a762ce594659fec3ed62c00d5c84f4bd2f3536b4ac2",
+      "source_member": "s1_20261203/out/parameters.json"
+    }
+  ]
+}

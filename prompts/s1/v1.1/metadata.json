@@ -1,0 +1,12 @@
+{
+  "version": "1.1",
+  "status": "frozen_baseline",
+  "archived_on_beijing_date": "2026-12-09",
+  "prompt_origin": "Exact UTF-8 prompt read from the existing S1 scheduled task and checked against the full user-provided v1.1 in this conversation.",
+  "normalization": "none; exact snapshot bytes, including original line breaks",
+  "first_publication_time": "not established",
+  "earlier_complete_v1_0_available": false,
+  "prompt_sha256": "adb3a3d87531b27d37d536cadff7f44124283d83d997a845679a090d11e72d62",
+  "parameters_sha256": "bdbfb8bd8c0f1ebd9f0ddd2a8cc47dddd4a9d811f9f5ae5a6e7f69f4ca858db1",
+  "release_note": "Preserve original S1 v1.1. No audit-derived screening filters activated. Strategy version is separate from application version."
+}
