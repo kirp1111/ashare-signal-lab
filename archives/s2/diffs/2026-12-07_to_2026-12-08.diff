@@ -1,0 +1,41 @@
+--- 2026-12-07
+
++++ 2026-12-08
+
+@@ -46,8 +46,8 @@
+
+         return out
+     if source == "Sohu":
+         out={}
+-        for key in ("sohu_short_","sohu_"):
+-            cache=cached(key+code) or []
++        for key in (f"sohu_amount_{code}_nov10", "sohu_short_"+code, "sohu_"+code):
++            cache=cached(key) or []
+             if not isinstance(cache,list) or not cache:
+                 continue
+             for row in cache[0].get("hq",[]):
+@@ -245,7 +245,13 @@
+
+     coverage=len(pre)>=40 and (not pre or period_contiguous(sorted(set(dates)|verified_suspensions),pre[-40],T))
+     unknown=sum(x["state"]==PENDING for x in detail)
+     triples=sum(bool(x["triple"]) for x in result)
+-    setup=PASS if len(result)>=2 and triples>=1 else FAIL if coverage and (len(result)+unknown<2 or not unknown) else PENDING
++    possible_triple=any(row["state"]==PENDING and (row["vr20"] is None or row["vr20"]>=3) for row in detail)
++    if len(result)>=2 and triples>=1:
++        setup=PASS
++    elif coverage and (not unknown or len(result)>=2 and not possible_triple):
++        setup=FAIL
++    else:
++        setup=PENDING
+     return setup,result,detail,coverage,unknown
+ 
+ 
+@@ -379,6 +385,7 @@
+
+             "first_unique_fail":negatives[0] if negatives else None, "trial_count_verified":len(setups),
+             "suspension_verified":PREV in suspended_dates, "suspension_source":suspension.get("source"),
+             "triple_count_verified":sum(bool(s["triple"]) for s in setups),"trial_dates_vr":[[s["date"],s["vr20"]] for s in setups],
++            "trial_max_vr20":max((s["vr20"] for s in setups),default=None),
+             "trial_unknown_days":unknown,"forty_window_complete":forty_complete,
+             "trial_window_start":detail[0]["date"] if detail else None,"trial_window_end":detail[-1]["date"] if detail else None,
+             "L20":float(l20) if l20 is not None else None,"L20_pre":float(prelow) if prelow is not None else None,

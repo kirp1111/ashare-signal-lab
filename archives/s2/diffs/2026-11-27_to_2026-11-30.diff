@@ -1,0 +1,99 @@
+--- 2026-11-27
+
++++ 2026-11-30
+
+@@ -85,6 +85,7 @@
+
+         d, o, c, h, l, v, *_ = line.split(",")
+         if BEGIN <= d <= T:
+             emrows[d] = {"open":o,"close":c,"high":h,"low":l,"volume":int(v)*100}
++    unadjusted = []
+     for key in ("qfq_","qfq_alt_"):
+         data=(cached(key+code) or {}).get("data") or {}
+         block=data.get(ticker(code),{})
+@@ -94,8 +95,25 @@
+
+                 x[0]:{"open":x[1],"close":x[2],"high":x[3],"low":x[4],"volume":int(D(x[5])*100)}
+                 for x in array if BEGIN<=x[0]<=T
+             },key
+-        # Some sources label genuinely unadjusted/no-action windows 'day'.
+-    return (emrows, "em_daily_1_") if emrows else ({}, None)
++        if block.get("day"):
++            unadjusted = block["day"]
++    if emrows:
++        return emrows, "em_daily_1_"
++    # Tencent can label a no-action window day even when qfq was requested.
++    # Treat those prices as one scale only from the last verified corporate-action factor date.
++    factor_file=RAW/f"factor_{code}.txt"
++    if unadjusted and factor_file.is_file():
++        try:
++            factors=json.JSONDecoder().raw_decode(factor_file.read_text().split("=",1)[1].lstrip())[0]["data"]
++            last_factor=max((r["d"] for r in factors if r["d"]<=T),default=None)
++        except (ValueError,KeyError,TypeError,IndexError):
++            last_factor=None
++        if last_factor:
++            out={x[0]:{"open":x[1],"close":x[2],"high":x[3],"low":x[4],"volume":int(D(x[5])*100)}
++                 for x in unadjusted if max(BEGIN,last_factor)<=x[0]<=T}
++            if out:
++                return out,"腾讯未复权日线，新浪因子验证窗口价格尺度恒定"
++    return {}, None
+ 
+ 
+ def latest_pool(day):
+@@ -297,7 +315,7 @@
+
+     first_gate=FAIL if flags or PREV in suspended_dates or prior_sealed or (prev_up is not None and PREV in raw and raw[PREV]["close"]==prev_up) or (q and q["stamp"][8:]>="150000" and q["close"]!=q["upper"]) else PASS if tpass and (t_source_match or (item and int(item["p"])//10==q["close"])) and prev_supported else PENDING
+     pool_source_good=bool(item and q and int(item["p"])//10==q["close"]==q["upper"] and q["stamp"][8:]>="150000")
+     turn=D(str(item["hs"])) if pool_source_good else D(q["turnover"]) if q and q.get("turnover") else None
+-    turn_gate=PENDING if turn is None else PASS if D(5)<turn<D(35) else FAIL
++    turn_gate=PENDING if turn is None or (not pool_source_good and turn in (D(5),D(35))) else PASS if D(5)<turn<D(35) else FAIL
+     if PREV in suspended_dates:
+         prior_method="公司公告确认上一市场交易日停牌，T复牌"
+     shares_ratio=D(raw[T]["volume"])/D(raw[PREV]["volume"]) if T in raw and PREV in raw else None
+@@ -395,13 +413,27 @@
+
+ def main():
+     quotes=read("quotes.json",{}); u=read("universe.json",{})
+     previous_quotes=cached("preceding_quotes_frozen",{})
+-    tpool, tgood, qdate=latest_pool(T); pp, pgood, pdate=latest_pool(PREV)
+-    frozen=cached("preceding_pool_frozen")
+-    if frozen:
+-        prior_same={a["c"]:a for a in frozen["data"]["pool"]}==pp
+-    else:
+-        prior_same=False
+-    pgood=pgood and (pdate==PREV.replace("-","") or prior_same)
++    tpool, tgood, qdate=latest_pool(T)
++    refreshed, refreshed_good, pdate=latest_pool(PREV)
++    frozen_data=(cached("preceding_pool_frozen") or {}).get("data") or {}
++    frozen_rows=frozen_data.get("pool") or []
++    archive={x["c"]:x for x in frozen_rows}
++    archive_good=(str(frozen_data.get("qdate"))==PREV.replace("-","")
++                  and len(archive)==len(frozen_rows)==frozen_data.get("tc") and bool(archive))
++    prior_same=archive==refreshed
++    pp=archive if archive_good else refreshed
++    pgood=archive_good or (refreshed_good and str(pdate)==PREV.replace("-",""))
++    differences={"requested_date":PREV,"refresh_return_date":pdate,"raw_reported_count":
++                 ((cached("pool_"+PREV.replace("-","")) or {}).get("data") or {}).get("tc"),
++                 "returned_unique":len(refreshed),"archived_count":len(archive),"archive_qualified":archive_good,
++                 "missing_from_refresh":sorted(archive.keys()-refreshed.keys()),
++                 "extra_from_refresh":sorted(refreshed.keys()-archive.keys()),
++                 "close_price_disagreement":[{"code":c,"archive_yuan":archive[c]["p"]/1000,
++                                              "refresh_yuan":refreshed[c]["p"]/1000}
++                                             for c in sorted(archive.keys()&refreshed.keys())
++                                             if archive[c]["p"]!=refreshed[c]["p"]],
++                 "decision":"采用具备真实日期的冻结池及逐股限价" if archive_good else "优先逐股前一日直报限价"}
++    save(ROOT/"preceding_pool_comparison.json",differences)
+     added={c for c,q in quotes.items() if q["upper"]>0 and q["close"]==q["upper"] and q["volume"]>0 and q["stamp"][8:]>="150000"}-tpool.keys()
+     keys=sorted(tpool.keys()|added)
+     snapshot={r["code"]:r for r in u.get("sina_rows",[]) if MB.fullmatch(r["code"])}
+@@ -423,6 +455,9 @@
+
+     csvout("sealed_scan_pre_risk.csv",rows)
+     status={"T":T,"T_pool_response_date":qdate,"T_pool_unique_count":len(tpool),"T_pool_count_check":tgood,
+             "prev_pool_resp_meta":pdate,"previous_pool_count":len(pp),"previous_frozen_same_records":prior_same,
++            "previous_archive_qualified":archive_good,
++            "previous_pool_refresh_unique":len(refreshed),
++            "previous_pool_refresh_price_disagreements":len(differences["close_price_disagreement"]),
+             "T_scan_union":len(rows),"T_direct_added":sorted(added),"sina_mainboard_catalog":len(snapshot),
+             "sina_mainboard_dated_quotes":len(set(snapshot)&set(quotes)),"mainboard_cached_catalog_extra_dated_quotes":len(set(quotes)-set(snapshot)),
+             "revalidate_vendor_lbc_conflicts":[r["code"] for r in rows if r.get("vendor_continuous")==1 and r.get("首板")==FAIL],

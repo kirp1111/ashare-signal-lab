@@ -1,0 +1,53 @@
+{
+  "strategy": "S2",
+  "reported_strategy_version": "1.1",
+  "implementation_id": "s2-impl-20261126",
+  "T": "2026-11-26",
+  "source_archive": "S2_20261126_evidence.zip",
+  "source_archive_sha256": "563834638078d657eef07981eed900fec01d45cdabc3021d93e7b1716c04eb02",
+  "baseline": true,
+  "data_in_git": false,
+  "historical_prompt_byte_identity": "not established",
+  "files": [
+    {
+      "path": "acquire.py",
+      "sha256": "16f9afb4f36609fd828782fbf2070b169f09e282f01cbe36aa4e45864e757b8d",
+      "bytes": 9949
+    },
+    {
+      "path": "acquire_ann.py",
+      "sha256": "d3314cae27c841fe1145e681b29bcb72550bc202ee7f8ef71cacd9f9ddda1d8c",
+      "bytes": 3804
+    },
+    {
+      "path": "acquire_candidate.py",
+      "sha256": "802675cbffb88cb9f8cb0f46db2633db44f61e4a90b865211e56baf336cee49c",
+      "bytes": 1965
+    },
+    {
+      "path": "acquire_fallback.py",
+      "sha256": "306c919ccc88d0637991c0437620839f46671b9ff62619e3cded78994b7ffd6b",
+      "bytes": 2108
+    },
+    {
+      "path": "finalize.py",
+      "sha256": "776dc792b8ed456479f38348995199a0ee4c3407f12703494b2f16ec81f9dedd",
+      "bytes": 23120
+    },
+    {
+      "path": "screen.py",
+      "sha256": "c823cf6c6ba98e7b3d0cf2d2ee3758304ecaf1d87dc6166fe0360a9d82e57d43",
+      "bytes": 22551
+    },
+    {
+      "path": "verify.py",
+      "sha256": "b2aea105dbda8b1bb87e315fe376240f66cfe3253f7b9d9c8bfcc23107a51ceb",
+      "bytes": 4689
+    },
+    {
+      "path": "run_context.json",
+      "sha256": "35ff10966e0e8ee6256df19f1315fdd46511d09b7b333bb54e06ffdb498b2924",
+      "bytes": 303
+    }
+  ]
+}

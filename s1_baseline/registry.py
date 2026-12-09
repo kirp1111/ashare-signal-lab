@@ -14,6 +14,8 @@ def verify(root=ROOT):
     registry = json.loads((root / 'prompts/registry.json').read_text(encoding='utf-8'))
     checked = []
     for version in registry['versions']:
+        if version['strategy'] != 'S1':
+            continue
         directory = root / version['directory']
         metadata = json.loads((directory / 'metadata.json').read_text(encoding='utf-8'))
         for filename, field in [('prompt.txt', 'prompt_sha256'), ('parameters.json', 'parameters_sha256')]:

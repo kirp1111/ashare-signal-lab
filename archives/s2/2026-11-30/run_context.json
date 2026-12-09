@@ -1,0 +1,17 @@
+{
+  "strategy": "S2_AI执行版1.1",
+  "T": "2026-11-30",
+  "T_minus_1": "2026-11-27",
+  "T_plus_1": "2026-12-01",
+  "T_plus_2": "2026-12-02",
+  "tau": "2026-11-30T15:57:52+08:00",
+  "tau_rule": "当次执行冻结时刻与T日23:59:59取早，均为北京时间",
+  "account_equity": null,
+  "holdings": null,
+  "working_orders": null,
+  "market_gate": "关闭",
+  "exit": "BASE",
+  "executed": false,
+  "backtested": false,
+  "tushare_token_available": false
+}

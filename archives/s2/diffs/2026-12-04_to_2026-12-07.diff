@@ -1,0 +1,16 @@
+--- 2026-12-04
+
++++ 2026-12-07
+
+@@ -20,8 +20,8 @@
+
+     return json.loads(file.read_text()) if file.exists() else fallback
+ 
+ 
+-def csvout(name, records):
+-    fields = list(dict.fromkeys(k for row in records for k in row)) or ["code"]
++def csvout(name, records, empty_fields=None):
++    fields = list(dict.fromkeys(k for row in records for k in row)) or empty_fields or ["code"]
+     with (ROOT/name).open("w", newline="", encoding="utf-8-sig") as fil:
+         writer = csv.DictWriter(fil, fieldnames=fields, restval="NA")
+         writer.writeheader()

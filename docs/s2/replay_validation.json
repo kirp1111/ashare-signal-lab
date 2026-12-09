@@ -1,0 +1,42 @@
+{
+  "strategy": "S2 v1.1",
+  "implementation_id": "s2-impl-20261126",
+  "T": "2026-11-26",
+  "network": "disabled in all replay Python processes",
+  "evidence_sha256": "563834638078d657eef07981eed900fec01d45cdabc3021d93e7b1716c04eb02",
+  "steps": [
+    {
+      "script": "screen.py",
+      "exit_code": 0
+    },
+    {
+      "script": "verify.py",
+      "exit_code": 0
+    },
+    {
+      "script": "finalize.py",
+      "exit_code": 0
+    }
+  ],
+  "exact_output_hash_matches": {
+    "screen_core.json": true,
+    "setup_evidence.csv": true,
+    "trial_window_all_rows.csv": true,
+    "final_sample.json": true,
+    "S2_20261126_candidates.csv": true,
+    "S2_20261126_sealed_scan.csv": true,
+    "S2_20261126_report.md": true
+  },
+  "all_exact_matches": true,
+  "groups": {
+    "A": 0,
+    "B": 1,
+    "C": 0,
+    "D": 66,
+    "另列": 3
+  },
+  "profitability_backtest": false,
+  "brokerage_connected": false,
+  "python_version": "3.12.16",
+  "test_environment": "Linux isolated workspace"
+}

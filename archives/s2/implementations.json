@@ -1,0 +1,83 @@
+[
+  {
+    "T": "2026-11-26",
+    "implementation_id": "s2-impl-20261126",
+    "directory": "archives/s2/2026-11-26",
+    "screen_sha256": "c823cf6c6ba98e7b3d0cf2d2ee3758304ecaf1d87dc6166fe0360a9d82e57d43",
+    "changed_from_previous_screen": false,
+    "full_baseline_replay_supported": true,
+    "reported_strategy_version": "1.1"
+  },
+  {
+    "T": "2026-11-27",
+    "implementation_id": "s2-impl-20261127",
+    "directory": "archives/s2/2026-11-27",
+    "screen_sha256": "26a7e1e5ab7d50e3f28213a39ed70054b3755e1ec297516b532ff2061de03aa8",
+    "changed_from_previous_screen": true,
+    "full_baseline_replay_supported": false,
+    "reported_strategy_version": "1.1"
+  },
+  {
+    "T": "2026-11-30",
+    "implementation_id": "s2-impl-20261130",
+    "directory": "archives/s2/2026-11-30",
+    "screen_sha256": "d8dc1fa909a96abe50dc99e6938aefee29fdbb2025dca191249f53f0eb855dca",
+    "changed_from_previous_screen": true,
+    "full_baseline_replay_supported": false,
+    "reported_strategy_version": "1.1"
+  },
+  {
+    "T": "2026-12-01",
+    "implementation_id": "s2-impl-20261201",
+    "directory": "archives/s2/2026-12-01",
+    "screen_sha256": "75083fbb5610cd5ac682463442e4e661dd637292bd85b7859393076c46072423",
+    "changed_from_previous_screen": true,
+    "full_baseline_replay_supported": false,
+    "reported_strategy_version": "1.1"
+  },
+  {
+    "T": "2026-12-02",
+    "implementation_id": "s2-impl-20261202",
+    "directory": "archives/s2/2026-12-02",
+    "screen_sha256": "75083fbb5610cd5ac682463442e4e661dd637292bd85b7859393076c46072423",
+    "changed_from_previous_screen": false,
+    "full_baseline_replay_supported": false,
+    "reported_strategy_version": "1.1"
+  },
+  {
+    "T": "2026-12-03",
+    "implementation_id": "s2-impl-20261203",
+    "directory": "archives/s2/2026-12-03",
+    "screen_sha256": "75083fbb5610cd5ac682463442e4e661dd637292bd85b7859393076c46072423",
+    "changed_from_previous_screen": false,
+    "full_baseline_replay_supported": false,
+    "reported_strategy_version": "1.1"
+  },
+  {
+    "T": "2026-12-04",
+    "implementation_id": "s2-impl-20261204",
+    "directory": "archives/s2/2026-12-04",
+    "screen_sha256": "75083fbb5610cd5ac682463442e4e661dd637292bd85b7859393076c46072423",
+    "changed_from_previous_screen": false,
+    "full_baseline_replay_supported": false,
+    "reported_strategy_version": "1.1"
+  },
+  {
+    "T": "2026-12-07",
+    "implementation_id": "s2-impl-20261207",
+    "directory": "archives/s2/2026-12-07",
+    "screen_sha256": "c2bffbf12381a6d6ef0433c052e3009abe0242bf436819caad772c786c744840",
+    "changed_from_previous_screen": true,
+    "full_baseline_replay_supported": false,
+    "reported_strategy_version": "1.1"
+  },
+  {
+    "T": "2026-12-08",
+    "implementation_id": "s2-impl-20261208",
+    "directory": "archives/s2/2026-12-08",
+    "screen_sha256": "fe940689838840a5bf3a89206332a9ebf6993fca524703b9480f174651ba9650",
+    "changed_from_previous_screen": true,
+    "full_baseline_replay_supported": false,
+    "reported_strategy_version": "1.1"
+  }
+]

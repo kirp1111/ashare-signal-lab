@@ -1,0 +1,33 @@
+{
+  "strategy": "S2",
+  "reported_strategy_version": "1.1",
+  "implementation_id": "s2-impl-20261127",
+  "T": "2026-11-27",
+  "source_archive": "S2_20261127_evidence.zip",
+  "source_archive_sha256": "e92afbc2c2ca452d2b93b6413afd845d3b9613ac3b9ddfab38137695b1a4991e",
+  "baseline": false,
+  "data_in_git": false,
+  "historical_prompt_byte_identity": "not established",
+  "files": [
+    {
+      "path": "acquire.py",
+      "sha256": "d8c8aadcdc81a551c1fad7d987eab31e24b6e5abf85797a8fc639e581dcd0dc5",
+      "bytes": 10009
+    },
+    {
+      "path": "screen.py",
+      "sha256": "26a7e1e5ab7d50e3f28213a39ed70054b3755e1ec297516b532ff2061de03aa8",
+      "bytes": 26262
+    },
+    {
+      "path": "finalize.py",
+      "sha256": "c0049d59ee6b4606dc329d4332c91e2937778ea937679fd8043a19beef6b39cf",
+      "bytes": 21660
+    },
+    {
+      "path": "run_context.json",
+      "sha256": "d3ed05293c6c150dba757731a9c700a9374ce5bb7e633ae4a7a88ce2ed380d81",
+      "bytes": 462
+    }
+  ]
+}

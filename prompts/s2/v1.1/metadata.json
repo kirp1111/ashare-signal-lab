@@ -1,0 +1,16 @@
+{
+  "strategy": "S2",
+  "version": "1.1",
+  "status": "frozen_baseline",
+  "archived_on_beijing_date": "2026-12-09",
+  "prompt_origin": "Exact S2 task prompt snapshot retrieved 2026-12-09, also present in user conversation.",
+  "normalization": "none; UTF-8 bytes and original line breaks preserved",
+  "source_task_updated_at": "2026-12-08T09:52:50.250643+00:00",
+  "first_publication_time": "not established",
+  "earlier_complete_v1_0_available": false,
+  "earliest_available_implementation_date": "2026-11-26",
+  "all_historical_task_prompt_bytes_identical_verified": false,
+  "prompt_sha256": "5f16cab774763250b40a3f05175aba2f3f29d9f394c565b0f6410ff8b1bdad14",
+  "parameters_sha256": "eb8e42447d9bba25cfa64acb0882109505f74897ec5757d794b9cc7840b1644d",
+  "release_note": "Archive earliest available executed S2 baseline and later implementations. No audit-derived screening filters activated."
+}

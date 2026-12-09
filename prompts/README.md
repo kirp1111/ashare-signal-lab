@@ -4,13 +4,16 @@
 |---|---|---|---|---|
 | S1 v1.1 | 本次冻结的原始完整基线 | [prompt.txt](s1/v1.1/prompt.txt) | [parameters.json](s1/v1.1/parameters.json) | [metadata.json](s1/v1.1/metadata.json) |
 | S1 v1.2 | 采用的研究修订，下次任务运行启用 | [完整prompt.txt](s1/v1.2/prompt.txt) | [parameters.json](s1/v1.2/parameters.json) | [变更原因](s1/v1.2/CHANGELOG.md) · [逐行差异](s1/v1.2/changes.diff) |
+| S2 v1.1 | 冻结完整正文及最早可核实执行基线 | [完整prompt.txt](s2/v1.1/prompt.txt) | [parameters.json](s2/v1.1/parameters.json) | [来源与指纹](s2/v1.1/metadata.json) · [实现历史](s2/HISTORY.md) |
 
-完整索引为 [registry.json](registry.json)。每个版本都有独立目录、完整正文、参数、状态、来源说明和 SHA256。本次可核实的完整正文版本为 **S1_AI执行版1.1**。更早的零散策略构想没有被补写成“v1.0完整提示词”。最初发布时间尚未确定。
+完整索引为 [registry.json](registry.json)。每个版本都有独立目录、完整正文、参数、状态、来源说明和 SHA256。已保存的完整正文为 **S1 v1.1、S1 v1.2 和 S2 v1.1**。更早的零散策略构想没有被补写成“v1.0完整提示词”。最初发布时间尚未确定。
+
+S2 原文来自2026年12月9日读取的任务快照，保持原字节；最早可核实代码来自11月26日证据包。未取得各历史时点的完整任务修订记录，不能声明9个研究日提示词字节完全相同。实现快照与提示词版本分别保存。注册表新增 `current_versions` 按策略列出当前已归档版本；保留的 `current_prompt_version` 是兼容旧入口的 S1 版本字段。
 
 ## 版本含义
 
 - **策略版本**：用户提示词与冻结参数，例如S1 v1.1。
-- **程序版本**：代码项目的更新版本，例如原项目v0.2.0。
+- **程序版本**：代码项目的更新版本，本次沿用原项目编号升级为v0.3.0。
 - **运行日期**：用某版策略处理哪天的数据。
 - **审计或建议**：对已有结果的复核，不自动成为策略新版本。
 
@@ -22,6 +25,8 @@
 2. 每版提交完整提示词、参数、来源、父版本、变更原因和影响范围。
 3. 说明变更是否改变信号集合、分档、有效期、执行或统计口径。
 4. 提案先标记为`draft`，正式采用后再记录启用日期。历史报告继续绑定原版本。
-5. 执行`python3 -m s1_baseline verify`并运行测试，提交Git历史。
+5. 分别执行`python3 -m s1_baseline verify`、`python3 -m s2_baseline verify`并运行测试，提交Git历史。
 
 v1.1归档时的[提案说明](../docs/s1/AUDIT_PROPOSALS.md)保留为历史记录。用户后续授权修改后形成v1.2，依据见[60条信号审计](../research/s1/20261209/REPORT.md)。v1.2收紧当前热点证据并修正审核/复盘流程，不声称已验证提高收益。实际任务以更新后读回的提示词为准。
+
+S2 的[审计提案](../docs/s2/AUDIT_PROPOSALS.md)仍为未启用建议，本次项目归档不更改 S2 选股条件或定时任务。

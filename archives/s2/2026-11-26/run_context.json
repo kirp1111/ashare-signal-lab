@@ -1,0 +1,14 @@
+{
+  "strategy": "S2_AI 1.1",
+  "T": "2026-11-26",
+  "T_minus1": "2026-11-25",
+  "tau": "2026-11-26T16:16:29+08:00",
+  "T_plus1": "2026-11-27",
+  "T_plus2": "2026-11-30",
+  "E": null,
+  "holdings": null,
+  "working_orders": null,
+  "exit": "BASE",
+  "market_gate": "关闭",
+  "returns_backtest": false
+}

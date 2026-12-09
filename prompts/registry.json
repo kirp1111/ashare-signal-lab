@@ -17,7 +17,19 @@
       "directory": "prompts/s1/v1.2",
       "prompt_sha256": "b52ce6be1af050817b840dc9584eb97a3ff41d491c8bcbfc88aba097bf9e55f7",
       "parameters_sha256": "5f45947bcc31d4ee513eb1c4d89d7854630aaa44e72344dfdb63e4d8a37696fa"
+    },
+    {
+      "strategy": "S2",
+      "version": "1.1",
+      "status": "frozen_baseline",
+      "directory": "prompts/s2/v1.1",
+      "prompt_sha256": "5f16cab774763250b40a3f05175aba2f3f29d9f394c565b0f6410ff8b1bdad14",
+      "parameters_sha256": "eb8e42447d9bba25cfa64acb0882109505f74897ec5757d794b9cc7840b1644d"
     }
   ],
-  "current_prompt_version": "1.2"
+  "current_prompt_version": "1.2",
+  "current_versions": {
+    "S1": "1.2",
+    "S2": "1.1"
+  }
 }

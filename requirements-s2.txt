@@ -1,0 +1,2 @@
+# Only needed by the original independent Pandas verification during replay.
+pandas>=2.2,<4

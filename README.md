@@ -1,5 +1,29 @@
 # AStock Signal Lab · A 股量价信号实验室
 
+**项目版本 v0.3.0。**项目版本沿用 v0.1.0 → v0.2.0 → v0.3.0；各策略提示词独立编号：S1 当前为 v1.2，S2 原始完整基线为 v1.1。本次新增 S2 归档与复跑封装，不修改 S1 v1.2 或 S2 的筛选门槛，也不修改定时任务。
+
+## S2原始完整基线
+
+| 内容 | 入口 |
+|---|---|
+| 完整提示词、参数与来源 | [S2 v1.1 prompt.txt](prompts/s2/v1.1/prompt.txt) · [参数](prompts/s2/v1.1/parameters.json) · [来源与指纹](prompts/s2/v1.1/metadata.json) |
+| 提示词与实现版本区别 | [S2历史说明](prompts/s2/HISTORY.md) · [全部提示词版本](prompts/README.md) |
+| 最早可核实执行源码 | [2026-11-26原样快照](archives/s2/2026-11-26/README.md) |
+| 后续8个研究日的实现与差异 | [实现索引](archives/s2/README.md) |
+| 使用方式与实际验证 | [S2基线说明](docs/s2/README.md) · [验证记录](docs/s2/VALIDATION.md) |
+| 尚未启用的优化建议 | [S2研究提案](docs/s2/AUDIT_PROPOSALS.md) |
+
+```bash
+python3 -m s2_baseline verify
+python3 -m s2_baseline versions
+python3 -m pip install -r requirements-s2.txt
+python3 -m s2_baseline replay --archive /path/to/S2_20261126_evidence.zip --output output/s2/2026-11-26
+```
+
+最早实际代码与提示词分别保存；历史实现日期不是新提示词版本。复跑需要已有的原始证据包，先核验原包哈希，再断网执行原脚本并比对7份关键输出。公开仓库不包含原始行情缓存和公告PDF，不把项目验证当作交易收益回测。
+
+## S1当前版本与原始基线
+
 **当前提示词采用S1 v1.2研究修订。**查看[完整新版](prompts/s1/v1.2/prompt.txt)、[v1.1→v1.2差异与原因](prompts/s1/v1.2/CHANGELOG.md)和[60条新信号的次日复核](research/s1/20261209/REPORT.md)。v1.1原文及基线分支保留。
 
 v1.2要求A/B的同向同行在T收盘仍连续≥2板，增加公告事件闭环、结构化风险和每日差距复盘。三项核心数值、原有效期及交易确认参数保留。该修订尚未证明盈利提升，详细反例、缺失样本与实施范围见报告。

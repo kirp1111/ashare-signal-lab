@@ -1,0 +1,58 @@
+--- 2026-11-30
+
++++ 2026-12-01
+
+@@ -272,6 +272,7 @@
+
+     t_source_match=bool(q and T in raw_sina and all(raw_sina[T][f]==q[f] for f in ("open","close","high","low")) and abs(raw_sina[T]["volume"]-q["volume"])<100)
+     if q and raw_ok(q) and q["stamp"][8:] >= "150000" and T not in raw:
+         raw[T]={k:q[k] for k in ("open","close","high","low","volume")}
++    adj = {day: prices for day, prices in adj.items() if day in raw and day not in suspended_dates}
+     dates=sorted(raw)
+     prior=next((x for x in reversed(dates) if x<T), None)
+     bridge=False
+@@ -414,6 +415,8 @@
+
+     quotes=read("quotes.json",{}); u=read("universe.json",{})
+     previous_quotes=cached("preceding_quotes_frozen",{})
+     tpool, tgood, qdate=latest_pool(T)
++    if not tgood or str(qdate) != DAY:
++        raise RuntimeError("The current-session vendor archive did not verify its date and deduplicated total.")
+     refreshed, refreshed_good, pdate=latest_pool(PREV)
+     frozen_data=(cached("preceding_pool_frozen") or {}).get("data") or {}
+     frozen_rows=frozen_data.get("pool") or []
+@@ -435,13 +438,20 @@
+
+                  "decision":"采用具备真实日期的冻结池及逐股限价" if archive_good else "优先逐股前一日直报限价"}
+     save(ROOT/"preceding_pool_comparison.json",differences)
+     added={c for c,q in quotes.items() if q["upper"]>0 and q["close"]==q["upper"] and q["volume"]>0 and q["stamp"][8:]>="150000"}-tpool.keys()
+-    keys=sorted(tpool.keys()|added)
++    others=read("other_board_quotes.json",{})
++    outside_added={c for c,q in others.items() if q["upper"]>0 and q["close"]==q["upper"] and q["volume"]>0
++                   and q["stamp"][8:] >= "150000"}-tpool.keys()
++    keys=sorted(tpool.keys()|added|outside_added)
+     snapshot={r["code"]:r for r in u.get("sina_rows",[]) if MB.fullmatch(r["code"])}
+     rows=[]; trials=[]; diagnostic=[]; joins={}
+     for c in keys:
+         if not MB.fullmatch(c):
+-            item=tpool[c]
+-            rows.append({"code":c,"name":item["n"],"scope":"20%等其他制度附表","core":None,"group":"另列","T_pool_member":True,"P0":int(item["p"])/1000})
++            item=tpool.get(c)
++            q=others.get(c)
++            board="创业板" if c.startswith(("300","301")) else "科创板" if c.startswith("688") else "北交所" if c.startswith("92") else "其他"
++            rows.append({"code":c,"name":q["name"] if q else item["n"],"scope":"20%等其他制度附表","board":board,
++                         "core":None,"group":"另列","T_pool_member":bool(item),"P0":q["close"]/100 if q else int(item["p"])/1000,
++                         "T_upper_yuan":q["upper"]/100 if q else None,"T_quote_timestamp":q["stamp"] if q else None})
+             continue
+         result,setups,detail,normalized=calc_one(c,tpool.get(c),quotes.get(c),pp,pgood,snapshot.get(c),previous_quotes.get(c))
+         rows.append(result)
+@@ -458,7 +468,7 @@
+
+             "previous_archive_qualified":archive_good,
+             "previous_pool_refresh_unique":len(refreshed),
+             "previous_pool_refresh_price_disagreements":len(differences["close_price_disagreement"]),
+-            "T_scan_union":len(rows),"T_direct_added":sorted(added),"sina_mainboard_catalog":len(snapshot),
++            "T_scan_union":len(rows),"T_direct_added":sorted(added),"T_other_direct_added":sorted(outside_added),"sina_mainboard_catalog":len(snapshot),
+             "sina_mainboard_dated_quotes":len(set(snapshot)&set(quotes)),"mainboard_cached_catalog_extra_dated_quotes":len(set(quotes)-set(snapshot)),
+             "revalidate_vendor_lbc_conflicts":[r["code"] for r in rows if r.get("vendor_continuous")==1 and r.get("首板")==FAIL],
+             "normal_board_first_count":sum(r.get("首板")==PASS for r in rows),
