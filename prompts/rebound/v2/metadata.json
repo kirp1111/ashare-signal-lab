@@ -1,0 +1,12 @@
+{
+  "strategy": "REBOUND",
+  "version": "2",
+  "status": "research_draft",
+  "prompt_sha256": "ea6ff07a64f9f64982ab1ebb8549f0f038b9b2cba24d97974e2378fa0deb5c17",
+  "ciphertext_sha256": "03838c8353790e9ce977afc35080458b8961c799796adad99988c16bef5ab9dc",
+  "algorithm": "AES-256-GCM",
+  "sealed_on": "2026-12-13",
+  "source": "2026-12-13 八套独立版",
+  "title": "超跌反弹",
+  "stage": "基线与延后入场研究稿"
+}

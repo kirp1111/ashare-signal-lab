@@ -1,0 +1,16 @@
+{
+  "parent_version": "1.1",
+  "change": "审计与复盘修订。沿用 v1.1 的选股、分档及执行条件，参数文件仅更新版本标识。",
+  "normalization": "归档版保留标题与换行，与当前运行正文去标题及空白后一致。",
+  "strategy": "S2",
+  "version": "1.2",
+  "status": "scheduled",
+  "prompt_sha256": "171ca0b874b5c92b8693ae3ee46de81897f8e15b626ef21bf4850f26e73ca29b",
+  "ciphertext_sha256": "6872d023949a37361cf3a5b1764d21aa0597fe9e1883cc8b30d95346117ae759",
+  "parameters_sha256": "286b09688b248bf2fc6fb33c626d300b206dd9442c1bd577f5687ca4ad04f460",
+  "algorithm": "AES-256-GCM",
+  "sealed_on": "2026-12-13",
+  "source": "2026-12-13 八套独立版",
+  "title": "两次试盘后首板启动",
+  "stage": "首板次日"
+}

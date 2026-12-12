@@ -1,0 +1,12 @@
+{
+  "strategy": "BOARD",
+  "version": "7.1",
+  "status": "candidate",
+  "prompt_sha256": "0020278e61e91c655cfb82724069d3ebd14d4c3f7cb7b145aa05961acaeb1df3",
+  "ciphertext_sha256": "d6b9936efd675ab863b40dabd348f38713218aace79140fcdf96321c773c5a07",
+  "algorithm": "AES-256-GCM",
+  "sealed_on": "2026-12-13",
+  "source": "2026-12-13 八套独立版",
+  "title": "首板次日打板",
+  "stage": "半路与触板分轨"
+}

@@ -19,7 +19,7 @@ def verify(root=ROOT):
     for version in entries:
         folder = root / version["directory"]
         metadata = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
-        for filename, field in (("prompt.txt", "prompt_sha256"), ("parameters.json", "parameters_sha256")):
+        for filename, field in (("prompt.enc", "ciphertext_sha256"), ("parameters.json", "parameters_sha256")):
             path = folder / filename
             if digest(path) != version[field] or digest(path) != metadata[field]:
                 raise ValueError(f"Frozen S2 prompt or parameters changed: {path}")

@@ -1,0 +1,118 @@
+{
+  "strategy": "S2_AI执行版1.2",
+  "exit_branch": "BASE",
+  "market_gate_enabled": false,
+  "scope": "沪深主板非ST普通10%涨跌幅A股，其他制度单列",
+  "time": {
+    "T": "最近已完成收盘且数据可验证市场日",
+    "tau": "min(执行时刻,T日23:59:59北京时间)",
+    "future_price_bars": "在运算前截断至T",
+    "next_day": "真实市场交易日历",
+    "account_equity": null
+  },
+  "trial": {
+    "lookback_effective_days_excluding_T": 40,
+    "minimum_verified_lines": 2,
+    "vr_baseline_previous_effective_days": 20,
+    "vr_baseline": "median(volume)",
+    "volume_ratio_strictly_greater_than": 1,
+    "triple_volume_ratio_inclusive_minimum": 3,
+    "minimum_triple_lines": 1,
+    "H5_previous_effective_days": 5,
+    "conditions": [
+      "raw_close>raw_open",
+      "raw_close<actual_upper_limit",
+      "adjusted_close>prior_H5",
+      "VR20>1"
+    ],
+    "adjacent_lines_allowed": true,
+    "event_gap_max_effective_days": 2,
+    "event_count_auxiliary_only": true
+  },
+  "position": {
+    "window_market_days_including_T": 20,
+    "L20_inclusive_max": 0.4,
+    "standard_inclusive_max": 0.3,
+    "formula": "C_adj(T)/min(real_traded_adj_low_in_market_window)-1",
+    "L20_pre_report_separately": true,
+    "suspensions_do_not_extend_window": true
+  },
+  "first_board": {
+    "close_equals_direct_upper_limit": true,
+    "previous_market_day_must_trade": true,
+    "previous_market_day_must_not_close_at_limit": true
+  },
+  "turnover_pct": {
+    "exclusive_min": 5,
+    "exclusive_max": 35,
+    "preferred_inclusive_range": [
+      8,
+      20
+    ],
+    "basis": "行情流通A股，须核对，不自动当有效自由流通"
+  },
+  "volume": {
+    "T_strictly_greater_than_previous_market_day": true,
+    "unit": "shares",
+    "amount_unit": "CNY"
+  },
+  "reseal": {
+    "vendor_open_count_inclusive_min": 1,
+    "final_seal_evidence_required": true,
+    "minute_proxy": "different ordered completed bars: C=U, then L<U, then C=U",
+    "daily_H_and_L_alone_sufficient": false
+  },
+  "moving_average": {
+    "effective_days_including_T": 60,
+    "close_strictly_above_MA60": true,
+    "rising_MA60_hard_gate": false
+  },
+  "plan": {
+    "P0": "T raw first-board close",
+    "initial_structure_line": "P0",
+    "ATR20": "SMA(TR over 20 completed effective bars), unified price scale converted to raw scale at T",
+    "Pmax": "floor_to_cent(P0+0.5*ATR20_raw)",
+    "valid_market_days": 1,
+    "confirmation": "2 consecutive completed positive-volume 1m closes>P0 in same continuous session",
+    "confirmation_end_labels": [
+      "09:31-11:30",
+      "13:01-14:56"
+    ],
+    "quote_valid_seconds": 60,
+    "quote_range": "P0<live_quote<=Pmax",
+    "cutoff_1030": false,
+    "old_gap_filters_enabled": false,
+    "BASE_exit": "completed 1m close<P0 marks invalid; exit at next legally sellable executable time",
+    "same_day_sale_of_new_position": false,
+    "maximum_holding_days": null,
+    "TRAIL3_default_enabled": false,
+    "automatic_orders": false
+  },
+  "risk_review": {
+    "latest_available_periodic_report": true,
+    "recent_market_days": 20,
+    "future_announced_reduction_unlock_suspension": true,
+    "general_profit_decline_reduction_unlock_automatic_veto": false,
+    "major_unbounded_fraud_delisting_trade_restrictions_veto": true
+  },
+  "research_budgets": {
+    "A_max_pct_E": 1,
+    "B_max_pct_E": 0.5,
+    "reference_stop_risk_pct_E": 0.03,
+    "average_amount_participation_pct": 0.1,
+    "theme_max_pct_E": 5,
+    "total_stock_exposure_max_pct_E": 20,
+    "maximum_loss_guaranteed": false
+  },
+  "states": [
+    "PASS",
+    "FAIL",
+    "PENDING"
+  ],
+  "grading": {
+    "A": "core PASS + necessary risk review complete + usable plan + no known downgrade risk",
+    "B": "same necessary review complete + L20 in (30%,40%] or bounded nonfatal risk",
+    "C": "critical evidence pending, unusable plan or execution suspended",
+    "D": "known core FAIL or verified major risk"
+  }
+}

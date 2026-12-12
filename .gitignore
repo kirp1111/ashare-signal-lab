@@ -18,3 +18,11 @@ __pycache__/
 !/research/s1/20261209/signal_outcomes.csv
 !/research/s1/20261209/unassessed_signals.csv
 !/research/s1/20261209/feature_groups.csv
+
+# Local secrets and unsealed prompt exports
+SignalLab-Recovery-Key*
+/prompts/**/*.txt
+/prompts/**/*.diff
+/prompts/**/*.patch
+/unsealed/
+/private-prompts/

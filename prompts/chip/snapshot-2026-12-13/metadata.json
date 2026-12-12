@@ -1,0 +1,12 @@
+{
+  "strategy": "CHIP",
+  "version": "2026-12-13",
+  "status": "research",
+  "prompt_sha256": "7a076d8a3486d19543e973ca057fea292aa12ce005d9b85d556e738a8edab269",
+  "ciphertext_sha256": "a5e316056f4667506c4cab49e1aa919c95ef78aaaffb89b1b4e72ecd9d956717",
+  "algorithm": "AES-256-GCM",
+  "sealed_on": "2026-12-13",
+  "source": "2026-12-13 八套独立版",
+  "title": "筹码沉淀与产业催化",
+  "stage": "启动前观察"
+}

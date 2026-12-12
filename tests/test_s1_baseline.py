@@ -155,9 +155,9 @@ class S1BaselineTests(unittest.TestCase):
     def test_baseline_files_and_unchanged_core_snapshot(self):
         checked = verify()
         self.assertEqual(checked['baseline_version'],'1.1')
-        self.assertIn('prompts/s1/v1.1/prompt.txt',checked['files'])
+        self.assertIn('prompts/s1/v1.1/prompt.enc',checked['files'])
         self.assertIn('archives/s1/2026-12-03/screen_s1.py',checked['files'])
-        self.assertEqual(hashlib.sha256((ROOT/'prompts/s1/v1.1/prompt.txt').read_bytes()).hexdigest(),
+        self.assertEqual(json.loads((ROOT/'prompts/s1/v1.1/metadata.json').read_text())['prompt_sha256'],
                          'adb3a3d87531b27d37d536cadff7f44124283d83d997a845679a090d11e72d62')
         source = (ROOT/'archives/s1/2026-12-03/screen_s1.py').read_text(encoding='utf-8')
         fun = next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='assemble_stock')
@@ -174,9 +174,9 @@ class S1BaselineTests(unittest.TestCase):
             (root/'prompts/registry.json').write_text(json.dumps(registry))
             target = root/'prompts/s1/v1.1'
             target.mkdir(parents=True)
-            for name in ['metadata.json','parameters.json','prompt.txt']:
+            for name in ['metadata.json','parameters.json','prompt.enc']:
                 (target/name).write_bytes((ROOT/'prompts/s1/v1.1'/name).read_bytes())
-            (target/'prompt.txt').write_text('changed')
+            (target/'prompt.enc').write_text('changed')
             with self.assertRaises(ValueError):
                 verify(root)
 

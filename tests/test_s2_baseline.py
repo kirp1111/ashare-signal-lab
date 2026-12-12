@@ -17,9 +17,9 @@ from s2_baseline.replay import NETWORK_BLOCKED_RUNNER, replay, validated_members
 class S2BaselineTests(unittest.TestCase):
     def test_exact_frozen_registry(self):
         result = verify()
-        self.assertEqual(result["versions"], ["1.1"])
+        self.assertEqual(result["versions"], ["1.1", "1.2"])
         self.assertEqual(result["implementation_snapshots"], 9)
-        self.assertEqual(result["files_verified"], 42)
+        self.assertEqual(result["files_verified"], 44)
 
     def test_fixed_strategy_matches_original_not_legacy_demo(self):
         params = json.loads((ROOT / "prompts/s2/v1.1/parameters.json").read_text())
@@ -41,7 +41,7 @@ class S2BaselineTests(unittest.TestCase):
     def test_no_invented_prompt_versions(self):
         registry = json.loads((ROOT / "prompts/registry.json").read_text())
         s2 = [x for x in registry["versions"] if x["strategy"] == "S2"]
-        self.assertEqual([x["version"] for x in s2], ["1.1"])
+        self.assertEqual([x["version"] for x in s2], ["1.1", "1.2"])
         meta = json.loads((ROOT / s2[0]["directory"] / "metadata.json").read_text())
         self.assertFalse(meta["earlier_complete_v1_0_available"])
         self.assertFalse(meta["all_historical_task_prompt_bytes_identical_verified"])
@@ -55,7 +55,7 @@ class S2BaselineTests(unittest.TestCase):
     def test_prompt_tampering_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = self.copied_registry(temp)
-            p = root / "prompts/s2/v1.1/prompt.txt"
+            p = root / "prompts/s2/v1.1/prompt.enc"
             p.write_bytes(p.read_bytes() + b"\n")
             with self.assertRaisesRegex(ValueError, "prompt or parameters changed"):
                 verify(root)

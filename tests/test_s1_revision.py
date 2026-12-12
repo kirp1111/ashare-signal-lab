@@ -89,13 +89,14 @@ class PromptRevisionTests(unittest.TestCase):
         self.assertEqual(new['peer_recency_max_days'],0)
         self.assertFalse(new['higher_level_market_gate'])
 
-    def test_old_prompt_still_preserves_original_hotspot_rule(self):
-        old=(ROOT/'prompts/s1/v1.1/prompt.txt').read_text()
-        new=(ROOT/'prompts/s1/v1.2/prompt.txt').read_text()
-        self.assertIn('截至τ，至少一只其他股票已经',old)
-        self.assertIn('在T日收盘仍处于',new)
-        self.assertIn('未经独立对照验证',new)
+    def test_frozen_s1_prompt_fingerprints(self):
+        for version, expected in {
+            "1.1": "adb3a3d87531b27d37d536cadff7f44124283d83d997a845679a090d11e72d62",
+            "1.2": "b52ce6be1af050817b840dc9584eb97a3ff41d491c8bcbfc88aba097bf9e55f7",
+        }.items():
+            path = ROOT / "prompts" / "s1" / ("v"+version) / "metadata.json"
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["prompt_sha256"], expected)
 
 
-if __name__=='__main__':
+if __name__ == "__main__":
     unittest.main()

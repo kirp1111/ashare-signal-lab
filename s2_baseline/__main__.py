@@ -8,7 +8,7 @@ from .replay import replay
 def main():
     parser = argparse.ArgumentParser(description="Frozen S2 v1.1 research baseline; no brokerage actions")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("verify", help="Verify exact prompts, parameters and historical source hashes")
+    commands.add_parser("verify", help="Verify encrypted prompt files, parameters and historical source hashes")
     commands.add_parser("versions", help="List actual implementation snapshots, separate from prompt versions")
     p = commands.add_parser("replay", help="Replay the 2026-11-26 evidence archive with network disabled")
     p.add_argument("--archive", required=True)

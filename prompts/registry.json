@@ -1,21 +1,55 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "baseline_version": "1.1",
   "versions": [
+    {
+      "strategy": "CHIP",
+      "version": "2026-12-13",
+      "status": "research",
+      "directory": "prompts/chip/snapshot-2026-12-13",
+      "prompt_sha256": "7a076d8a3486d19543e973ca057fea292aa12ce005d9b85d556e738a8edab269",
+      "ciphertext_sha256": "a5e316056f4667506c4cab49e1aa919c95ef78aaaffb89b1b4e72ecd9d956717"
+    },
+    {
+      "strategy": "RELAY",
+      "version": "2026-12-13",
+      "status": "research",
+      "directory": "prompts/relay/snapshot-2026-12-13",
+      "prompt_sha256": "092a841682c0be7e7113e225b2bb26892afddd4ac617419fecda3a211f9a365c",
+      "ciphertext_sha256": "3fcf41046a37bec7468d1c2a95fe197ba54e6206515a9be71265691b4e43db76"
+    },
+    {
+      "strategy": "EVENT",
+      "version": "2026-12-13",
+      "status": "research",
+      "directory": "prompts/event/snapshot-2026-12-13",
+      "prompt_sha256": "a244466dcf1c107b316eceb46afebddc1670d049dc9236fe51385bf5f4d41a87",
+      "ciphertext_sha256": "0f119c813ef1e9391cdcf50e05f1026ab5eb5ec60e92a56dfc7faca93c74388c"
+    },
+    {
+      "strategy": "B2",
+      "version": "2026-12-13",
+      "status": "frozen_variant",
+      "directory": "prompts/b2/snapshot-2026-12-13",
+      "prompt_sha256": "814d96883020185f3f127ef70991077fe39cc2e3036592d1d009423ec41ad255",
+      "ciphertext_sha256": "0dd1db3447a108466f04ec325d0b64e7a3fec65ac09eac80f61f89266bdb4b81"
+    },
     {
       "strategy": "S1",
       "version": "1.1",
       "status": "frozen_baseline",
       "directory": "prompts/s1/v1.1",
       "prompt_sha256": "adb3a3d87531b27d37d536cadff7f44124283d83d997a845679a090d11e72d62",
+      "ciphertext_sha256": "8d65f78f2025c3f3b9534d8dced96a9255babeb5dc7abe1f4b31d773d98d6ba8",
       "parameters_sha256": "bdbfb8bd8c0f1ebd9f0ddd2a8cc47dddd4a9d811f9f5ae5a6e7f69f4ca858db1"
     },
     {
       "strategy": "S1",
       "version": "1.2",
-      "status": "adopted_research_revision",
+      "status": "scheduled",
       "directory": "prompts/s1/v1.2",
       "prompt_sha256": "b52ce6be1af050817b840dc9584eb97a3ff41d491c8bcbfc88aba097bf9e55f7",
+      "ciphertext_sha256": "1eafe666d6786cc3345e6c27204c60028b86364feffc336868511a01eac12f8c",
       "parameters_sha256": "5f45947bcc31d4ee513eb1c4d89d7854630aaa44e72344dfdb63e4d8a37696fa"
     },
     {
@@ -24,12 +58,44 @@
       "status": "frozen_baseline",
       "directory": "prompts/s2/v1.1",
       "prompt_sha256": "5f16cab774763250b40a3f05175aba2f3f29d9f394c565b0f6410ff8b1bdad14",
+      "ciphertext_sha256": "3c5a4f06da812afc1d7736865dd4661e513dacf71ba057ceaa0c0942e6d19de1",
       "parameters_sha256": "eb8e42447d9bba25cfa64acb0882109505f74897ec5757d794b9cc7840b1644d"
+    },
+    {
+      "strategy": "S2",
+      "version": "1.2",
+      "status": "scheduled",
+      "directory": "prompts/s2/v1.2",
+      "prompt_sha256": "171ca0b874b5c92b8693ae3ee46de81897f8e15b626ef21bf4850f26e73ca29b",
+      "ciphertext_sha256": "6872d023949a37361cf3a5b1764d21aa0597fe9e1883cc8b30d95346117ae759",
+      "parameters_sha256": "286b09688b248bf2fc6fb33c626d300b206dd9442c1bd577f5687ca4ad04f460"
+    },
+    {
+      "strategy": "BOARD",
+      "version": "7.1",
+      "status": "candidate",
+      "directory": "prompts/board/v7.1",
+      "prompt_sha256": "0020278e61e91c655cfb82724069d3ebd14d4c3f7cb7b145aa05961acaeb1df3",
+      "ciphertext_sha256": "d6b9936efd675ab863b40dabd348f38713218aace79140fcdf96321c773c5a07"
+    },
+    {
+      "strategy": "REBOUND",
+      "version": "2",
+      "status": "research_draft",
+      "directory": "prompts/rebound/v2",
+      "prompt_sha256": "ea6ff07a64f9f64982ab1ebb8549f0f038b9b2cba24d97974e2378fa0deb5c17",
+      "ciphertext_sha256": "03838c8353790e9ce977afc35080458b8961c799796adad99988c16bef5ab9dc"
     }
   ],
   "current_prompt_version": "1.2",
   "current_versions": {
+    "CHIP": "2026-12-13",
+    "RELAY": "2026-12-13",
+    "EVENT": "2026-12-13",
+    "B2": "2026-12-13",
     "S1": "1.2",
-    "S2": "1.1"
+    "S2": "1.2",
+    "BOARD": "7.1",
+    "REBOUND": "2"
   }
 }

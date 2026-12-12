@@ -18,7 +18,7 @@ def verify(root=ROOT):
             continue
         directory = root / version['directory']
         metadata = json.loads((directory / 'metadata.json').read_text(encoding='utf-8'))
-        for filename, field in [('prompt.txt', 'prompt_sha256'), ('parameters.json', 'parameters_sha256')]:
+        for filename, field in [('prompt.enc', 'ciphertext_sha256'), ('parameters.json', 'parameters_sha256')]:
             actual = digest(directory / filename)
             if actual != version[field] or actual != metadata[field]:
                 raise ValueError(f'Frozen version content changed: {version["version"]}/{filename}')

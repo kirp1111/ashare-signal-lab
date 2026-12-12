@@ -1,0 +1,12 @@
+{
+  "strategy": "B2",
+  "version": "2026-12-13",
+  "status": "frozen_variant",
+  "prompt_sha256": "814d96883020185f3f127ef70991077fe39cc2e3036592d1d009423ec41ad255",
+  "ciphertext_sha256": "0dd1db3447a108466f04ec325d0b64e7a3fec65ac09eac80f61f89266bdb4b81",
+  "algorithm": "AES-256-GCM",
+  "sealed_on": "2026-12-13",
+  "source": "2026-12-13 八套独立版",
+  "title": "长上影大跌后二板缩量",
+  "stage": "二板后"
+}

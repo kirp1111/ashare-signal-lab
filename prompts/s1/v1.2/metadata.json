@@ -1,7 +1,7 @@
 {
   "version": "1.2",
   "parent_version": "1.1",
-  "status": "adopted_research_revision",
+  "status": "scheduled",
   "created_on_beijing_date": "2026-12-09",
   "prompt_origin": "Full v1.1 baseline revised under explicit user request after original-publication/next-day audit.",
   "prompt_sha256": "b52ce6be1af050817b840dc9584eb97a3ff41d491c8bcbfc88aba097bf9e55f7",
@@ -14,5 +14,11 @@
   "core_formula_changed": false,
   "only_new_hard_group_filter": "Current T-close other verified peer still in >=2 consecutive-board segment",
   "validation_status": "60 retrospective descriptive signal observations, not proof of improved trading profitability",
-  "deployment_rule": "Archive Git revision, verify, then replace only S1 task prompt and read back; preserve existing schedule and all other task settings."
+  "deployment_rule": "Archive Git revision, verify, then replace only S1 task prompt and read back; preserve existing schedule and all other task settings.",
+  "strategy": "S1",
+  "ciphertext_sha256": "1eafe666d6786cc3345e6c27204c60028b86364feffc336868511a01eac12f8c",
+  "algorithm": "AES-256-GCM",
+  "sealed_on": "2026-12-13",
+  "title": "底部三倍量突破",
+  "stage": "首板前"
 }

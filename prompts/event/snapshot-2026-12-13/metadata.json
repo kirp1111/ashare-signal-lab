@@ -1,0 +1,12 @@
+{
+  "strategy": "EVENT",
+  "version": "2026-12-13",
+  "status": "research",
+  "prompt_sha256": "a244466dcf1c107b316eceb46afebddc1670d049dc9236fe51385bf5f4d41a87",
+  "ciphertext_sha256": "0f119c813ef1e9391cdcf50e05f1026ab5eb5ec60e92a56dfc7faca93c74388c",
+  "algorithm": "AES-256-GCM",
+  "sealed_on": "2026-12-13",
+  "source": "2026-12-13 八套独立版",
+  "title": "重大事件驱动",
+  "stage": "公告与后续交易"
+}

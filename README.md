@@ -1,12 +1,14 @@
 # AStock Signal Lab · A 股量价信号实验室
 
-**项目版本 v0.3.0。**项目版本沿用 v0.1.0 → v0.2.0 → v0.3.0；各策略提示词独立编号：S1 当前为 v1.2，S2 原始完整基线为 v1.1。本次新增 S2 归档与复跑封装，不修改 S1 v1.2 或 S2 的筛选门槛，也不修改定时任务。
+**项目版本 v0.4.0** · [八套策略与版本索引](prompts/README.md) · [本地校验与解密](prompts/README.md#本地使用)
+
+当前目录收录 8 套策略的最新提示词及 2 份历史基线。S1 和 S2 的运行版均为 v1.2。其余六套为研究或候选版本。公开代码、原有参数和研究结果仍可阅读，当前提示词正文以密文存储。早期提交含曾公开的 S1、S2 文本。请勿把密钥、解密文件或原文差异提交至仓库。
 
 ## S2原始完整基线
 
 | 内容 | 入口 |
 |---|---|
-| 完整提示词、参数与来源 | [S2 v1.1 prompt.txt](prompts/s2/v1.1/prompt.txt) · [参数](prompts/s2/v1.1/parameters.json) · [来源与指纹](prompts/s2/v1.1/metadata.json) |
+| 完整提示词、参数与来源 | [S2 v1.1 prompt.enc](prompts/s2/v1.1/prompt.enc) · [参数](prompts/s2/v1.1/parameters.json) · [来源与指纹](prompts/s2/v1.1/metadata.json) |
 | 提示词与实现版本区别 | [S2历史说明](prompts/s2/HISTORY.md) · [全部提示词版本](prompts/README.md) |
 | 最早可核实执行源码 | [2026-11-26原样快照](archives/s2/2026-11-26/README.md) |
 | 后续8个研究日的实现与差异 | [实现索引](archives/s2/README.md) |
@@ -24,7 +26,7 @@ python3 -m s2_baseline replay --archive /path/to/S2_20261126_evidence.zip --outp
 
 ## S1当前版本与原始基线
 
-**当前提示词采用S1 v1.2研究修订。**查看[完整新版](prompts/s1/v1.2/prompt.txt)、[v1.1→v1.2差异与原因](prompts/s1/v1.2/CHANGELOG.md)和[60条新信号的次日复核](research/s1/20261209/REPORT.md)。v1.1原文及基线分支保留。
+**当前提示词采用S1 v1.2研究修订。**查看[新版密文](prompts/s1/v1.2/prompt.enc)、[v1.1→v1.2差异与原因](prompts/s1/v1.2/CHANGELOG.md)和[60条新信号的次日复核](research/s1/20261209/REPORT.md)。v1.1原文及基线分支保留。
 
 v1.2要求A/B的同向同行在T收盘仍连续≥2板，增加公告事件闭环、结构化风险和每日差距复盘。三项核心数值、原有效期及交易确认参数保留。该修订尚未证明盈利提升，详细反例、缺失样本与实施范围见报告。
 
@@ -38,14 +40,14 @@ v1.2要求A/B的同向同行在T收盘仍连续≥2板，增加公告事件闭�
 
 | 内容 | 入口 |
 |---|---|
-| 完整原始提示词 | [S1 v1.1 prompt.txt](prompts/s1/v1.1/prompt.txt) |
+| 完整原始提示词 | [S1 v1.1 prompt.enc](prompts/s1/v1.1/prompt.enc) |
 | 固定参数 | [parameters.json](prompts/s1/v1.1/parameters.json) |
 | 提示词版本索引、来源与SHA256 | [版本目录](prompts/README.md) · [metadata.json](prompts/s1/v1.1/metadata.json) |
 | 实际运行代码原样归档 | [2026-12-03实现快照](archives/s1/2026-12-03/README.md) |
 | 运行方式、数据要求与实现范围 | [S1基线说明](docs/s1/README.md) |
 | 审计发现和后续建议 | [尚未启用的研究提案](docs/s1/AUDIT_PROPOSALS.md) |
 
-本次可完整核实的提示词版本为v1.1。更早原始构想没有被补写为不存在的“v1.0完整稿”。历史运行日期、程序版本、策略版本与审计建议分别保存，后续每个提示词版本独立保存完整正文、参数、父版本、变更原因和启用状态。
+此处记录 S1 v1.1 原始基线。更早原始构想没有被补写为不存在的“v1.0完整稿”。历史运行日期、程序版本、策略版本与审计建议分别保存，后续每个提示词版本独立保存完整正文、参数、父版本、变更原因和启用状态。
 
 Python 3.10+，以下S1入口只用标准库。
 

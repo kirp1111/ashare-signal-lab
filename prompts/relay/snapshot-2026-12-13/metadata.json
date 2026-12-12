@@ -1,0 +1,12 @@
+{
+  "strategy": "RELAY",
+  "version": "2026-12-13",
+  "status": "research",
+  "prompt_sha256": "092a841682c0be7e7113e225b2bb26892afddd4ac617419fecda3a211f9a365c",
+  "ciphertext_sha256": "3fcf41046a37bec7468d1c2a95fe197ba54e6206515a9be71265691b4e43db76",
+  "algorithm": "AES-256-GCM",
+  "sealed_on": "2026-12-13",
+  "source": "2026-12-13 八套独立版",
+  "title": "主线情绪与资金接力",
+  "stage": "首板至三板"
+}

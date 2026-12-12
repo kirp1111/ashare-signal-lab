@@ -8,5 +8,9 @@
   "earlier_complete_v1_0_available": false,
   "prompt_sha256": "adb3a3d87531b27d37d536cadff7f44124283d83d997a845679a090d11e72d62",
   "parameters_sha256": "bdbfb8bd8c0f1ebd9f0ddd2a8cc47dddd4a9d811f9f5ae5a6e7f69f4ca858db1",
-  "release_note": "Preserve original S1 v1.1. No audit-derived screening filters activated. Strategy version is separate from application version."
+  "release_note": "Preserve original S1 v1.1. No audit-derived screening filters activated. Strategy version is separate from application version.",
+  "strategy": "S1",
+  "ciphertext_sha256": "8d65f78f2025c3f3b9534d8dced96a9255babeb5dc7abe1f4b31d773d98d6ba8",
+  "algorithm": "AES-256-GCM",
+  "sealed_on": "2026-12-13"
 }
