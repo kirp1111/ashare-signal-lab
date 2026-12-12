@@ -1,5 +1,26 @@
 # AStock Signal Lab · A 股量价信号实验室
 
+## 独立策略仓库
+
+自 2026-12-13 起，每套策略在自己的仓库中维护。点击策略名称查看对应项目、版本记录和使用说明。下表记录拆分时的版本，后续更新以各项目为准。
+
+| 编号 | 策略项目 | 标识 | 拆分版本 | 状态 |
+|---|---|---|---|---|
+| 01 | [筹码沉淀与产业催化](https://github.com/kirp1111/ashare-chip-catalyst) | CHIP | 快照 2026-12-13 | 研究 |
+| 02 | [主线情绪与资金接力](https://github.com/kirp1111/ashare-theme-relay) | RELAY | 快照 2026-12-13 | 研究 |
+| 03 | [重大事件驱动](https://github.com/kirp1111/ashare-event-driven) | EVENT | 快照 2026-12-13 | 研究 |
+| 04 | [长上影大跌后二板缩量](https://github.com/kirp1111/ashare-b2-contraction) | B2 | 快照 2026-12-13 | 冻结变体 |
+| 05 | [底部三倍量突破](https://github.com/kirp1111/ashare-s1-volume-breakout) | S1 | v1.2 | 运行 |
+| 06 | [两次试盘后首板启动](https://github.com/kirp1111/ashare-s2-first-board) | S2 | v1.2 | 运行 |
+| 07 | [首板次日打板](https://github.com/kirp1111/ashare-first-board-entry) | BOARD | v7.1 | 修订候选 |
+| 08 | [超跌反弹](https://github.com/kirp1111/ashare-oversold-rebound) | REBOUND | v2 | 研究稿 |
+
+新仓库使用独立的提交历史。提示词仅以密文保存，密钥由持有人单独保管。S1、S2 包含各自的历史实现和测试，另外六套提供研究文本及校验工具。
+
+## 综合仓库历史快照
+
+以下保留 v0.4.0 的复核材料和兼容入口，不再作为八套策略的统一更新入口。
+
 **项目版本 v0.4.0** · [八套策略与版本索引](prompts/README.md) · [本地校验与解密](prompts/README.md#本地使用)
 
 当前目录收录 8 套策略的最新提示词及 2 份历史基线。S1 和 S2 的运行版均为 v1.2。其余六套为研究或候选版本。公开代码、原有参数和研究结果仍可阅读，当前提示词正文以密文存储。早期提交含曾公开的 S1、S2 文本。请勿把密钥、解密文件或原文差异提交至仓库。
